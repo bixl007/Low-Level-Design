@@ -1,10 +1,16 @@
-// *****Bad Example of code that violates the DRY principle******
+// DRY - Don't Repeat Yourself
+//
+// What:    Write each piece of logic in only one place.
+// Why:     When it changes, you fix it once instead of everywhere.
+// Spot it: The same code is copy-pasted into many classes.
+// Fix:     Move it into one shared class and reuse it.
+
+// BAD EXAMPLE: isValidEmail() is copied into all 3 services.
 class AuthService {
     public boolean isValidEmail(String email) {
         if(email == null || email.isEmpty()) {
             return false;
         }
-        // Check if email contains '@' and '.'
         if(!email.contains("@") || !email.contains(".")) {
             return false;
         }
@@ -26,7 +32,6 @@ class PaymentService {
         if(email == null || email.isEmpty()) {
             return false;
         }
-        // Check if email contains '@' and '.'
         if(!email.contains("@") || !email.contains(".")) {
             return false;
         }
@@ -48,7 +53,6 @@ class MessageService {
         if(email == null || email.isEmpty()) {
             return false;
         }
-        // Check if email contains '@' and '.'
         if(!email.contains("@") || !email.contains(".")) {
             return false;
         }
@@ -65,13 +69,12 @@ class MessageService {
     }
 }
 
-// ****Good Example of code that follows the DRY principle******
+// GOOD EXAMPLE: isValidEmail() is written once, and all 3 services reuse it.
 class EmailValidator {
     public static boolean isValidEmail(String email) {
         if(email == null || email.isEmpty()) {
             return false;
         }
-        // Check if email contains '@' and '.'
         if(!email.contains("@") || !email.contains(".")) {
             return false;
         }
@@ -112,7 +115,7 @@ class MessageServiceGood {
 
 public class Main {
     public static void main(String[] args) {
-        // Implementation of the services(Bad Example)
+        // Bad example
         AuthService authService = new AuthService();
         authService.authenticate("user@example.com");
         PaymentService paymentService = new PaymentService();
@@ -120,7 +123,7 @@ public class Main {
         MessageService messageService = new MessageService();
         messageService.sendMessage("user@example.com");
 
-        // Implementation of the services(Good Example)
+        // Good example
         AuthServiceGood authServiceGood = new AuthServiceGood();
         authServiceGood.authenticate("user@example.com");
         PaymentServiceGood paymentServiceGood = new PaymentServiceGood();

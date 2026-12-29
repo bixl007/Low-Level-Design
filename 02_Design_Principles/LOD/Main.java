@@ -1,9 +1,17 @@
-// Law of Demeter (LoD) states that a method M of an object O should only call the methods of the following kinds of objects:
-// 1. O itself
-// 2. M's parameters
-// 3. Any objects created/instantiated within M
+// LoD - Law of Demeter
+//
+// What:    Talk only to your close friends, not to strangers.
+// Why:     If a class deep inside changes, your code does not break.
+// Spot it: Long chains like a.getB().getC().getName()
+// Fix:     Ask the object directly for what you need.
+//
+// A method can call methods of:
+// 1. Its own object (this)
+// 2. Its parameters
+// 3. Objects it creates
+// 4. Its object's fields
 
-// ********* Bad Example *********
+// BAD EXAMPLE: OrderService must know about Customer, Address and City.
 class City {
     private String name;
     City(String name) {
@@ -41,13 +49,13 @@ class Customer {
 
 class OrderService {
     public void placeOrder(Customer customer) {
-        // Violates LoD: Accessing city name through multiple levels of objects
+        // Long chain: Customer -> Address -> City -> name
         String cityName = customer.getAddress().getCity().getName();
         System.out.println("Placing order for customer in city: " + cityName);
     }
 }
 
-// ********* Good Example *********
+// GOOD EXAMPLE: NewOrderService only needs to know about NewCustomer.
 class NewCustomer {
     private String cityName;
 
@@ -62,7 +70,7 @@ class NewCustomer {
 
 class NewOrderService {
     public void placeOrder(NewCustomer customer) {
-        // Follows LoD: Directly accessing city name from NewCustomer
+        // One direct call to its own parameter
         String cityName = customer.getCityName();
         System.out.println("Placing order for customer in city: " + cityName);
     }
@@ -70,14 +78,14 @@ class NewOrderService {
 
 public class Main {
     public static void main(String[] args) {
-        // Bad example implementation
+        // Bad example
         City city = new City("New York");
         Address address = new Address(city);
         Customer customer = new Customer(address);
         OrderService orderService = new OrderService();
         orderService.placeOrder(customer);
 
-        // Good example implementation
+        // Good example
         NewCustomer newCustomer = new NewCustomer("New York");
         NewOrderService newOrderService = new NewOrderService();
         newOrderService.placeOrder(newCustomer);

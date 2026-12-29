@@ -1,5 +1,13 @@
-// The task is to Store a user's name.
-// ****** Bad Practice of code that violates the YAGNI principle ******
+// YAGNI - You Aren't Gonna Need It
+//
+// What:    Build only what is needed today.
+// Why:     Extra code takes time to write and maintain, and may never be used.
+// Spot it: "We might need this later."
+// Fix:     Leave it out. Add it when someone really needs it.
+//
+// Task for this example: store a user's name.
+
+// BAD EXAMPLE: also stores email, phone and address, which nobody asked for.
 class User {
     private String name;
     private String email;
@@ -46,7 +54,7 @@ class User {
     }
 }
 
-// ******** Good Practice of code that follows the YAGNI principle ***********
+// GOOD EXAMPLE: stores only the name.
 class SimpleUser {
     private String name;
 
@@ -61,11 +69,11 @@ class SimpleUser {
 
 public class Main {
     public static void main(String[] args) {
-        // Implementation of Bad Practice
+        // Bad example
         User user = new User("John Doe", "john.doe@example.com", "123-456-7890", "123 Main St");
         System.out.println("User Name: " + user.getName());
 
-        // Implementation of Good Practice
+        // Good example
         SimpleUser simpleUser = new SimpleUser("John Doe");
         System.out.println("Simple User Name: " + simpleUser.getName());
     }

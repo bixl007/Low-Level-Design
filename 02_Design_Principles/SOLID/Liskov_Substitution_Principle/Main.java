@@ -1,15 +1,19 @@
-// Liskov Substitution Principle (LSP) states that objects of a superclass should be replaceable with objects of a subclass without affecting the correctness of the program.
+// L in SOLID: LSP - Liskov Substitution Principle
+//
+// What:    A child class should work anywhere its parent class works.
+// Why:     Code written for the parent never gets a surprise from a child.
+// Spot it: A child overrides a method only to throw an error or do nothing.
+// Fix:     Extend a class only if the child can do everything the parent promises.
 
-// Base class that defines the contract for sending notifications
+// GOOD EXAMPLE: the parent promises to send a notification, and both children do.
 class Notification {
-    // Sends a notification via email by default
+    // The parent sends an email
     public void sendNotification() {
         System.out.println("Email Sent");
     }
 }
 
-// Subclass that sends notifications via text/SMS
-// Can be substituted anywhere the parent Notification class is used
+// Child 1: sends a text message
 class TextNotification extends Notification {
     @Override
     public void sendNotification() {
@@ -17,8 +21,7 @@ class TextNotification extends Notification {
     }
 }
 
-// Subclass that sends notifications via WhatsApp
-// Can be substituted anywhere the parent Notification class is used
+// Child 2: sends a WhatsApp message
 class WpNotification extends Notification {
     @Override
     public void sendNotification() {
@@ -28,15 +31,14 @@ class WpNotification extends Notification {
 
 public class Main {
     public static void main(String[] args) {
-        // Create a Notification object and send email notification
+        // Parent object
         Notification notification = new Notification();
         notification.sendNotification();
 
-        // Substitute with TextNotification subclass. Works without issues due to LSP
+        // Child objects in a parent variable: everything still works
         Notification textNotification = new TextNotification();
         textNotification.sendNotification();
 
-        // Substitute with WpNotification subclass. Works without issues due to LSP
         Notification wpNotification = new WpNotification();
         wpNotification.sendNotification();
     }

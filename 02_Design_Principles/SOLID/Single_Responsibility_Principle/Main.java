@@ -1,9 +1,13 @@
-
+// S in SOLID: SRP - Single Responsibility Principle
+//
+// What:    One class should do one job.
+// Why:     Changing one job (like email) cannot break another (like the database).
+// Spot it: You need the word "and" to describe what the class does.
+// Fix:     Give each job its own class.
 
 import java.util.*;
 
-// BAD EXAMPLE: Violating SRP 
-// A single class has multiple responsibilities
+// BAD EXAMPLE: 1 class does 4 different jobs.
 class UserBad {
     private String name;
     private String email;
@@ -15,34 +19,33 @@ class UserBad {
         this.password = password;
     }
 
-    // Responsibility 1: User management
+    // Job 1: user data
     public void updateProfile(String name, String email) {
         this.name = name;
         this.email = email;
         System.out.println("Profile updated for: " + name);
     }
 
-    // Responsibility 2: Email notifications
+    // Job 2: emails
     public void sendWelcomeEmail() {
         System.out.println("Sending welcome email to: " + email);
     }
 
-    // Responsibility 3: Password management
+    // Job 3: passwords
     public void changePassword(String newPassword) {
         this.password = newPassword;
         System.out.println("Password changed successfully");
     }
 
-    // Responsibility 4: Data persistence
+    // Job 4: database
     public void saveToDatabase() {
         System.out.println("Saving user to database");
     }
 }
 
-// GOOD EXAMPLE: Following SRP 
-// Each class has a single, well-defined responsibility
+// GOOD EXAMPLE: each job has its own class.
 
-// 1. User class - Only manages user data
+// 1. Only holds user data
 class User {
     private String userId;
     private String name;
@@ -85,7 +88,7 @@ class User {
     }
 }
 
-// 2. Email service - Only handles email operations
+// 2. Only sends emails
 class EmailService {
     public void sendWelcomeEmail(User user) {
         System.out.println("Sending welcome email to: " + user.getEmail());
@@ -100,7 +103,7 @@ class EmailService {
     }
 }
 
-// 3. Password validator - Only handles password validation
+// 3. Only checks passwords
 class PasswordValidator {
     public boolean isValidPassword(String password) {
         return password.length() >= 8 && 
@@ -119,7 +122,7 @@ class PasswordValidator {
     }
 }
 
-// 4. User repository - Only handles data persistence
+// 4. Only saves, finds and deletes users
 class UserRepository {
     private Map<String, User> database = new HashMap<>();
 
@@ -145,7 +148,7 @@ class UserRepository {
     }
 }
 
-// 5. User service - Coordinates user operations
+// 5. Only calls the classes above in the right order
 class UserService {
     private UserRepository userRepository;
     private EmailService emailService;
@@ -160,19 +163,15 @@ class UserService {
     }
 
     public void registerUser(String userId, String name, String email, String password) {
-        // Validate password
         if (!passwordValidator.isValidPassword(password)) {
             System.out.println("Password does not meet requirements!");
             return;
         }
 
-        // Create user
         User user = new User(userId, name, email, password);
 
-        // Save user
         userRepository.save(user);
 
-        // Send welcome email
         emailService.sendWelcomeEmail(user);
 
         System.out.println("User registered successfully!");
@@ -198,20 +197,16 @@ class UserService {
     }
 }
 
-// ============= MAIN METHOD: Demonstration =============
 public class Main {
     public static void main(String[] args) {
         System.out.println("========== Single Responsibility Principle Example ==========\n");
 
-        // Initialize dependencies
         UserRepository userRepository = new UserRepository();
         EmailService emailService = new EmailService();
         PasswordValidator passwordValidator = new PasswordValidator();
 
-        // Create user service
         UserService userService = new UserService(userRepository, emailService, passwordValidator);
 
-        // Register a new user
         System.out.println("--- Registering a new user ---");
         userService.registerUser("USR001", "John Doe", "john@example.com", "SecurePass123");
 

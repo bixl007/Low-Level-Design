@@ -1,14 +1,34 @@
+// Singleton Design Pattern (Creational)
+//
+// What: A class has only ONE object, and everyone shares it.
+// When: Cache, logger, configuration, connection pool.
+// How:  1. Private constructor, so nobody else can use new
+//       2. Static variable that holds the one object
+//       3. Static getInstance() method that returns it
+//
+// Quick revision (lazy = the object is created only when first needed):
+//
+//   Version             Lazy?  Thread-safe?  Remember
+//   1. Lazy             Yes    No            Breaks with many threads
+//   2. Synchronized     Yes    Yes           Slow, locks on every call
+//   3. Double-Checked   Yes    Yes           Fast, but needs volatile
+//   4. Eager            No     Yes           Simple, may waste memory
+//   5. Bill Pugh        Yes    Yes           Best choice when you need lazy
+//   6. Enum             No     Yes           Safest and shortest
+//   7. Static Block     No     Yes           Eager + exception handling
+
 import java.time.Instant;
 import java.util.concurrent.ConcurrentHashMap;
-// Singleton Design Pattern: Ensures that a class has only one instance and provides a global point of access to it.
 
-// Lazy Initialization Singleton (Not Thread-Safe)
-// This implementation is not thread-safe. If multiple threads call getInstance() simultaneously when instance is null, it's possible to create multiple instances.
+// 1. Lazy (NOT thread-safe)
+// Creates the object on the first call.
+// Problem: if two threads call it together, both see null and create two objects.
 class LazySingleton {
     private static LazySingleton instance;
 
+    // Private, so nobody outside can write: new LazySingleton()
     private LazySingleton() {
-    } // Private constructor to prevent instantiation
+    }
 
     public static LazySingleton getInstance() {
         if (instance == null) {
@@ -19,17 +39,14 @@ class LazySingleton {
     }
 }
 
-// Thread-Safe Singleton using Synchronized Method
-// This implementation is thread-safe but may have performance issues due to
-// synchronization overhead.
-// This approach is correct but has a performance cost: every call to
-// getInstance() acquires a lock, even after the instance has been created. Once
-// the instance exists, there is no reason to synchronize.
+// 2. Synchronized (thread-safe)
+// Same as Lazy, but only one thread can enter getInstance() at a time.
+// Problem: slow, because every call takes the lock, even after the object exists.
 class ThreadSafeSingleton {
     private static ThreadSafeSingleton instance;
 
     private ThreadSafeSingleton() {
-    } // Private constructor to prevent instantiation
+    }
 
     public static synchronized ThreadSafeSingleton getInstance() {
         if (instance == null) {
@@ -40,22 +57,19 @@ class ThreadSafeSingleton {
     }
 }
 
-// Double-Checked Locking Singleton
-// This implementation is thread-safe and reduces the overhead of acquiring a
-// lock by first checking if the instance is already created before
-// synchronizing.
+// 3. Double-Checked Locking (thread-safe)
+// Takes the lock only while the object is not created yet. Later calls are fast.
 class DoubleCheckedSingleton {
-    private static volatile DoubleCheckedSingleton instance; // The volatile keyword ensures that multiple threads
-                                                             // handle the instance variable correctly when it is being
-                                                             // initialized to the Singleton instance.
+    // volatile stops other threads from seeing a half-built object
+    private static volatile DoubleCheckedSingleton instance;
 
     private DoubleCheckedSingleton() {
     }
 
     public static DoubleCheckedSingleton getInstance() {
-        if (instance == null) {
+        if (instance == null) { // Check 1: skip the lock if the object exists
             synchronized (DoubleCheckedSingleton.class) {
-                if (instance == null) {
+                if (instance == null) { // Check 2: another thread may have just created it
                     instance = new DoubleCheckedSingleton();
                 }
             }
@@ -65,9 +79,9 @@ class DoubleCheckedSingleton {
     }
 }
 
-// Eager Initialization Singleton
-// This implementation creates the instance at the time of class loading. It is
-// thread-safe but may lead to resource wastage if the instance is never used.
+// 4. Eager (thread-safe)
+// Creates the object as soon as the class is loaded and initialized.
+// Problem: wastes memory if the object is never used.
 class EagerSingleton {
     private static final EagerSingleton instance = new EagerSingleton();
 
@@ -79,10 +93,9 @@ class EagerSingleton {
     }
 }
 
-// Bill Pugh Singleton Implementation
-// This implementation uses a static inner helper class to hold the Singleton
-// instance. The instance is created only when the getInstance() method is
-// called for the first time, ensuring lazy initialization and thread safety.
+// 5. Bill Pugh (thread-safe)
+// Keeps the object in an inner class. Java loads that inner class only when
+// getInstance() is called, so it is lazy and needs no lock.
 class BillPughSingleton {
     private BillPughSingleton() {
     }
@@ -96,22 +109,20 @@ class BillPughSingleton {
     }
 }
 
-// Enum Singleton
-// This implementation uses an enum to create a Singleton. It is thread-safe and
-// provides serialization machinery for free, but it may not be suitable for all
-// use cases.
+// 6. Enum (thread-safe)
+// Java itself makes sure there is only one object. Even reflection and
+// serialization cannot create a second one.
+// Problem: an enum cannot extend another class.
 enum EnumSingleton {
     INSTANCE;
 
     public void someMethod() {
-        // Method implementation
+        // Business logic goes here
     }
 }
 
-// Static Block Initialization Singleton
-// This implementation uses a static block to initialize the Singleton instance.
-// It is thread-safe and allows for exception handling during instance creation,
-// but it may lead to resource wastage if the instance is never used.
+// 7. Static Block (thread-safe)
+// Same as Eager, but we can use try-catch if creating the object fails.
 class StaticBlockSingleton {
     private static final StaticBlockSingleton instance;
 
@@ -131,19 +142,17 @@ class StaticBlockSingleton {
     }
 }
 
-// ************** Example: in-memory cache manager *****************
-/*
- * CacheManager cacheA = new CacheManager();
- * cacheA.put("user:42", userData);
- * 
- * CacheManager cacheB = new CacheManager();
- * cacheB.get("user:42"); // null! Different instance, different map
- * 
- * // Problems:
- * // - Duplicate HashMaps wasting memory
- * // - Writes in one component invisible to others
- * // - TTL cleanup duplicated across instances
- */
+// REAL-WORLD EXAMPLE: in-memory cache manager
+//
+// Without Singleton, everyone could create their own cache:
+//
+//     CacheManager cacheA = new CacheManager();
+//     cacheA.put("user:42", userData);
+//
+//     CacheManager cacheB = new CacheManager();
+//     cacheB.get("user:42"); // null, because cacheB is a different cache
+//
+// With Singleton (Enum version, below), everyone shares the same cache.
 enum CacheManager {
     INSTANCE;
 
@@ -161,13 +170,13 @@ enum CacheManager {
     }
 
     public void put(String key, Object value) {
-        put(key, value, 0); // No TTL
+        put(key, value, 0); // 0 = never expires
     }
 
     public String get(String key) {
         CacheEntry entry = cache.get(key);
         if (entry == null || entry.isExpired()) {
-            cache.remove(key); // Clean up expired entry
+            cache.remove(key); // Remove it if expired
             return null;
         }
         return (String) entry.value();
@@ -194,7 +203,7 @@ public class Main {
         cache1.put("user:42", "John Doe", 5000); // 5 seconds TTL
         cache1.put("user:43", "Jane Doe");
 
-        System.out.println("Cache size after adding user: " + cache2.size()); // 1
+        System.out.println("Cache size after adding user: " + cache2.size()); // 2, both users are already added
         System.out.println("Cache size after adding another user: " + cache2.size()); // 2
         System.out.println("Size of the cache: " + cache2.size()); // 2
     }

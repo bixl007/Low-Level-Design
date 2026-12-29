@@ -6,6 +6,9 @@ class Payment {
 public:
     virtual void pay(double amount) = 0; // pure virtual function
 
+    // Needed so that deleting a child through a Payment* is safe
+    virtual ~Payment() = default;
+
     void printReceipt() {
         cout << "Payment successful. Receipt generated." << endl;
     }

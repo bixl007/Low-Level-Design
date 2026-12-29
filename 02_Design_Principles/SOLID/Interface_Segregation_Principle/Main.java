@@ -1,6 +1,11 @@
-// Interface Segregation Principle (ISP) states that clients should not be forced to depend on interfaces they do not use. In other words, it's better to have multiple specific interfaces rather than a single general-purpose interface. This principle helps to reduce the impact of changes and promotes a more modular and maintainable codebase.
+// I in SOLID: ISP - Interface Segregation Principle
+//
+// What:    Many small interfaces are better than one big interface.
+// Why:     A class should not be forced to write methods it does not need.
+// Spot it: A class has empty methods just to satisfy an interface.
+// Fix:     Split the big interface by role.
 
-// Bad Example
+// BAD EXAMPLE: a rider would have to write drive(), and a driver payRide().
 interface Uber {
     void bookRide();
     void acceptRide();
@@ -9,7 +14,7 @@ interface Uber {
     void payRide();
 }
 
-// Good example
+// GOOD EXAMPLE: one interface for riders and one for drivers.
 interface RiderInterface {
     void bookRide();
     void payRide();
@@ -62,4 +67,3 @@ class Main {
         driver.endRide();
     }
 }
-

@@ -1,4 +1,11 @@
-// *********** Bad Practice of code that violates the KISS principle ***********
+// KISS - Keep It Simple, Stupid
+//
+// What:    Choose the simplest solution that works.
+// Why:     Simple code is easier to read, test and fix.
+// Spot it: Many classes or interfaces for a very small job.
+// Fix:     Remove the extra layers and write it directly.
+
+// BAD EXAMPLE: 1 interface + 5 classes, just to add, subtract, multiply and divide.
 interface Operation {
     double calculate(double a, double b);
 }
@@ -40,7 +47,7 @@ class Calculator {
     }
 }
 
-// ******** Good Practice of code that follows the KISS principle ***********
+// GOOD EXAMPLE: 1 class with 4 small methods does the same job.
 class SimpleCalculator {
     public double add(double a, double b) {
         return a + b;
@@ -64,7 +71,7 @@ class SimpleCalculator {
 
 public class Main {
     public static void main(String[] args) {
-        // Bad practice of code that violates the KISS principle
+        // Bad example
         Calculator calculator = new Calculator();
         double a = 10;
         double b = 5;
@@ -74,7 +81,7 @@ public class Main {
         System.out.println(calculator.performOperation(new Multiplication(), a, b));
         System.out.println(calculator.performOperation(new Division(), a, b));
 
-        // Implementation of code that follows the KISS principle
+        // Good example
         SimpleCalculator simpleCalculator = new SimpleCalculator();
         System.out.println(simpleCalculator.add(a, b));
         System.out.println(simpleCalculator.subtract(a, b));

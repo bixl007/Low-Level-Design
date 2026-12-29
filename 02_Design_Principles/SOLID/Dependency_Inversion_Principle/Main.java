@@ -1,6 +1,14 @@
-// Dependency Inversion Principle (DIP) states that high-level modules should not depend on low-level modules. Both should depend on abstractions. Additionally, abstractions should not depend on details. Details should depend on abstractions. This principle helps to reduce the coupling between different parts of the code and promotes a more flexible and maintainable codebase.
+// D in SOLID: DIP - Dependency Inversion Principle
+//
+// What:    Depend on interfaces, not on concrete classes.
+// Why:     You can swap one class for another without changing the code that uses it.
+// Spot it: A main class creates its helper classes itself, using new.
+// Fix:     Create an interface, and pass the object in through the constructor.
+//
+// Interview definition: high-level and low-level modules should both depend on
+// abstractions. Abstractions should not depend on details.
 
-// Bad Example
+// BAD EXAMPLE: no common interface, so main() must know every class and its methods.
 class TrendingRecommendation {
     public void recommend() {
         System.out.println("Recommending products...");
@@ -19,7 +27,7 @@ class RecentRecommendation {
     }
 }
 
-// Good example
+// GOOD EXAMPLE: all recommendations share one interface.
 interface RecommendationStrategy {
     void recommend();
 }
@@ -45,8 +53,7 @@ class NewRecentRecommendation implements RecommendationStrategy {
     }
 }
 
-// OR
-
+// This class knows only the interface. It does not know which recommendation it gets.
 class RecommendationService {
     private RecommendationStrategy recommendationStrategy;
 
@@ -67,10 +74,10 @@ public class Main {
         GenreRecommendation genreRecommendation = new GenreRecommendation();
         genreRecommendation.recommend();
         RecentRecommendation recentRecommendation = new RecentRecommendation();
-        recentRecommendation.recentRecommend(); // This is not ideal as we have to create multiple instances of different recommendation classes and call their respective methods.
+        recentRecommendation.recentRecommend();
 
-        // Good example
+        // Good example: to switch, pass a different object here. Nothing else changes.
         RecommendationService recommendationService = new RecommendationService(new NewTrendingRecommendation());
-        recommendationService.recommend(); // This is better as we can easily switch between different recommendation strategies without changing the client code. We can also easily add new recommendation strategies by implementing the RecommendationStrategy interface without modifying the existing code.
+        recommendationService.recommend();
     }    
 }
