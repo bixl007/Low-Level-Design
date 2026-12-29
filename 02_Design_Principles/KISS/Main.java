@@ -10,7 +10,7 @@ class Addition implements Operation {
     }
 }
 
-class Substraction implements Operation {
+class Subtraction implements Operation {
     @Override
     public double calculate(double a, double b) {
         return a - b;
@@ -70,7 +70,7 @@ public class Main {
         double b = 5;
 
         System.out.println(calculator.performOperation(new Addition(), a, b));
-        System.out.println(calculator.performOperation(new Substraction(), a, b));
+        System.out.println(calculator.performOperation(new Subtraction(), a, b));
         System.out.println(calculator.performOperation(new Multiplication(), a, b));
         System.out.println(calculator.performOperation(new Division(), a, b));
 
