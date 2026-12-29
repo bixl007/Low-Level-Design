@@ -53,6 +53,7 @@ Examples are in Java. Most files show a bad version and a good version side by s
 | [LoD](02_Design_Principles/LOD/Main.java): Law of Demeter | Talk only to close friends | `a.getB().getC().getName()` |
 | [SoC](02_Design_Principles/Separation_of_Concerns/Main.java): Separation of Concerns | Keep different kinds of work in different places | One method validates, calculates, saves and sends emails |
 | [Cohesion and Coupling](02_Design_Principles/Cohesion_and_Coupling/Main.java) | High cohesion inside a class, low coupling between classes | Unrelated methods in one class, or one change that forces edits in many classes |
+| [Composition Over Inheritance](02_Design_Principles/Composition_Over_Inheritance/Main.java) | Combine small objects instead of extending a parent | Class names that combine features, like `FlyingBowCharacter` |
 
 ### SOLID
 
@@ -99,6 +100,7 @@ All seven versions are in [Singleton/Main.java](03_Design_Patterns/Creational/Si
 | KISS and YAGNI | KISS: build it **simply**. YAGNI: don't build it **yet**. |
 | Separation of Concerns and Single Responsibility | SoC splits by **kind of work**, at any level. SRP splits by **reason to change**, for a class or module. |
 | Cohesion and Coupling | Cohesion looks **inside one class**: do its parts belong together? Coupling looks **between classes**: how much do they depend on each other? |
+| Inheritance and Composition | Inheritance is **is-a**, fixed when you write the class. Composition is **has-a**, and its parts can be swapped while the program runs. |
 | Single Responsibility and Interface Segregation | SRP keeps **classes** focused. ISP keeps **interfaces** small. |
 | Open/Closed and Dependency Inversion | OCP is the **goal**: add features without editing old code. DIP is a common **way** to get there. |
 
@@ -110,7 +112,7 @@ All seven versions are in [Singleton/Main.java](03_Design_Patterns/Creational/Si
   - [ ] Polymorphism
   - [x] Class relationships
 - [x] **Design Principles**
-  - [x] DRY, KISS, YAGNI, Law of Demeter, Separation of Concerns, Cohesion and Coupling
+  - [x] DRY, KISS, YAGNI, Law of Demeter, Separation of Concerns, Cohesion and Coupling, Composition Over Inheritance
   - [x] SOLID
 - [ ] **Design Patterns**
   - [x] Singleton
