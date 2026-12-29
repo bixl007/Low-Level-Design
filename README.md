@@ -51,6 +51,7 @@ Examples are in Java. Most files show a bad version and a good version side by s
 | [KISS](02_Design_Principles/KISS/Main.java): Keep It Simple, Stupid | Choose the simplest solution that works | Many classes for a small job |
 | [YAGNI](02_Design_Principles/YAGNI/Main.java): You Aren't Gonna Need It | Build only what is needed today | "We might need this later" |
 | [LoD](02_Design_Principles/LOD/Main.java): Law of Demeter | Talk only to close friends | `a.getB().getC().getName()` |
+| [SoC](02_Design_Principles/Separation_of_Concerns/Main.java): Separation of Concerns | Keep different kinds of work in different places | One method validates, calculates, saves and sends emails |
 
 ### SOLID
 
@@ -95,6 +96,7 @@ All seven versions are in [Singleton/Main.java](03_Design_Patterns/Creational/Si
 | Abstraction and Encapsulation | Abstraction hides **how it works**. Encapsulation protects **the data**. |
 | Aggregation and Composition | Delete the team and the players still exist. Delete the house and its rooms are gone. |
 | KISS and YAGNI | KISS: build it **simply**. YAGNI: don't build it **yet**. |
+| Separation of Concerns and Single Responsibility | SoC splits by **kind of work**, at any level. SRP splits by **reason to change**, for a class or module. |
 | Single Responsibility and Interface Segregation | SRP keeps **classes** focused. ISP keeps **interfaces** small. |
 | Open/Closed and Dependency Inversion | OCP is the **goal**: add features without editing old code. DIP is a common **way** to get there. |
 
@@ -106,7 +108,7 @@ All seven versions are in [Singleton/Main.java](03_Design_Patterns/Creational/Si
   - [ ] Polymorphism
   - [x] Class relationships
 - [x] **Design Principles**
-  - [x] DRY, KISS, YAGNI, Law of Demeter
+  - [x] DRY, KISS, YAGNI, Law of Demeter, Separation of Concerns
   - [x] SOLID
 - [ ] **Design Patterns**
   - [x] Singleton
