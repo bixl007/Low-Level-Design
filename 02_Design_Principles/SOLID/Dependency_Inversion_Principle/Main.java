@@ -8,7 +8,7 @@
 // Interview definition: high-level and low-level modules should both depend on
 // abstractions. Abstractions should not depend on details.
 
-// BAD EXAMPLE: no common interface, so main() must know every class and its methods.
+// BAD EXAMPLE: the service depends directly on one concrete class.
 class TrendingRecommendation {
     public void recommend() {
         System.out.println("Recommending products...");
@@ -27,7 +27,20 @@ class RecentRecommendation {
     }
 }
 
-// GOOD EXAMPLE: all recommendations share one interface.
+// Stuck with trending. To recommend by genre, you must edit this class.
+// For recent, you must also change the method call, because its method has a different name.
+class RecommendationServiceBad {
+    private final TrendingRecommendation trendingRecommendation = new TrendingRecommendation();
+
+    public void recommend() {
+        trendingRecommendation.recommend();
+    }
+}
+
+// GOOD EXAMPLE: all recommendations share one interface, and the service depends only on that.
+//
+// Before: Service --> Trending
+// After:  Service --> RecommendationStrategy <-- Trending   (this flip is the "inversion")
 interface RecommendationStrategy {
     void recommend();
 }
@@ -55,7 +68,7 @@ class NewRecentRecommendation implements RecommendationStrategy {
 
 // This class knows only the interface. It does not know which recommendation it gets.
 class RecommendationService {
-    private RecommendationStrategy recommendationStrategy;
+    private final RecommendationStrategy recommendationStrategy;
 
     public RecommendationService(RecommendationStrategy recommendationStrategy) {
         this.recommendationStrategy = recommendationStrategy;
@@ -68,16 +81,18 @@ class RecommendationService {
 
 public class Main {
     public static void main(String[] args) {
-        // Bad example
-        TrendingRecommendation trendingRecommendation = new TrendingRecommendation();
-        trendingRecommendation.recommend(); 
-        GenreRecommendation genreRecommendation = new GenreRecommendation();
-        genreRecommendation.recommend();
-        RecentRecommendation recentRecommendation = new RecentRecommendation();
-        recentRecommendation.recentRecommend();
+        // Bad example: always trending, with no way to choose another from here
+        RecommendationServiceBad badService = new RecommendationServiceBad();
+        badService.recommend();
 
-        // Good example: to switch, pass a different object here. Nothing else changes.
-        RecommendationService recommendationService = new RecommendationService(new NewTrendingRecommendation());
-        recommendationService.recommend();
+        // Good example: to switch, pass a different object. RecommendationService is not edited.
+        RecommendationService trendingService = new RecommendationService(new NewTrendingRecommendation());
+        trendingService.recommend();
+
+        RecommendationService genreService = new RecommendationService(new NewGenreRecommendation());
+        genreService.recommend();
+
+        RecommendationService recentService = new RecommendationService(new NewRecentRecommendation());
+        recentService.recommend();
     }    
 }
